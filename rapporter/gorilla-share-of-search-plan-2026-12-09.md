@@ -71,3 +71,15 @@ Share of Search, märkesklick i Search Console, direkttrafik, andel returkunder.
 - Westwood One, Share of Search (Binet, Google/Tracksuit): https://www.westwoodone.com/?p=29338
 - Search Engine Land, Share of Search: https://searchengineland.com/guide/share-of-search
 - Shopify, Share of Search: https://www.shopify.com/blog/share-of-search
+
+## 6. Uppdatering 2026-12-10: Davids svar och arbetsfördelning
+Beslut (David, 2026-12-10):
+1. **Mål:** Gorilla Sports i Sverige och Danmark. Sverige primärt, eftersom det är den större marknaden.
+2. **Arbetsfördelning:** David genomför SEO-ändringarna. Byrån utför paid (annonser) och köper in länkar för SEO.
+3. **Fas 0 (läsande) godkänd.** Vad som behövs: Search Console-export för .se och .dk (David kör i Cloud Shell), Keyword Planner-volymer för märkesnamnen (export ur Gorillas Ads-konton, av David eller byrån), en lista över danska konkurrenter, och besked om vem som rättar GA4.
+4. **Leveransen och spårningen först** (före medvetenhetsarbete): ja.
+
+Öppna punkter och förbehåll:
+- **Inköpta länkar:** Googles spampolicy räknar köpta länkar som överträdelse om de inte märks `rel="sponsored"` eller `nofollow`; risk för manuell åtgärd. Märkessökningar skapas dessutom av medvetenhet, inte av länkar. Bör diskuteras med byrån (vilka placeringar köps, till vilka sajter, med vilken märkning).
+- **Danmark behöver egen konkurrentlista:** Share of Search i Danmark mäts mot danska aktörer, inte mot de svenska sju.
+- **AI-sök som extra mätspår** (förslag, ej beslutat): Search Consoles nya rapport för AI-svar (visningar sedan 2026-05-18, klick och CTR tillkomna i början av december enligt en källa) kompletteras med en fast frågepanel mot ChatGPT, Gemini och Perplexity. Se konversationen 2026-12-10.
