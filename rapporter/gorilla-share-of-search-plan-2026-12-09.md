@@ -83,3 +83,56 @@ Beslut (David, 2026-12-10):
 - **Inköpta länkar:** Googles spampolicy räknar köpta länkar som överträdelse om de inte märks `rel="sponsored"` eller `nofollow`; risk för manuell åtgärd. Märkessökningar skapas dessutom av medvetenhet, inte av länkar. Bör diskuteras med byrån (vilka placeringar köps, till vilka sajter, med vilken märkning).
 - **Danmark behöver egen konkurrentlista:** Share of Search i Danmark mäts mot danska aktörer, inte mot de svenska sju.
 - **AI-sök som extra mätspår** (förslag, ej beslutat): Search Consoles nya rapport för AI-svar (visningar sedan 2026-05-18, klick och CTR tillkomna i början av december enligt en källa) kompletteras med en fast frågepanel mot ChatGPT, Gemini och Perplexity. Se konversationen 2026-12-10.
+
+## 7. Tillägg 2026-12-10: AI-synlighet som eget mätspår (Davids ja)
+Bakgrund: Search Consoles rapport för AI-svar (AI-översikter och AI-läget redovisas ihop, ingen sökfråga per rad, data sedan 2026-05-18; klick och CTR tillkomna omkring 2026-12-01 enligt en enda källa, utrullningen är gradvis) visar bara Googles del. ChatGPT, Gemini och Perplexity ingår inte. Spåret kompletterar Share of Search: Share of Search mäter vem som är "top of mind" när folk söker på ett namn, AI-synlighet mäter om märket nämns när folk ställer en fråga utan att nämna något märke.
+
+### Fas 0-uppgifter (läsande)
+1. **Kontrollera API och tillgång:** finns AI-rapporten i Gorillas Search Console (båda egendomarna), och går den att hämta via API:et? Inlägget som väckte frågan säger ja, men min sökning kunde inte bekräfta det, och uppgiften om sociala konton (YouTube, Instagram, TikTok, X) är obekräftad. Kontrolleras i Googles dokumentation och med ett litet läsande test efter Davids inloggning i Cloud Shell. Inget byggs på API:et förrän det är bekräftat.
+2. **Baslinje ur rapporten:** hämta AI-visningar (och klick om de finns) per sida, land och enhet från 2026-05-18, för .se och .dk, innan SEO-ändringarna. Sidor som visas i AI-svar utan klick är kandidater för SEO-arbetet (produktfakta, enhetligt märkesnamn, tydlig första mening).
+3. **Frågepanel mot de andra modellerna** (se nedan): ställs första gången som baslinje innan SEO-ändringarna.
+
+### Förslag: frågepanel (för Davids godkännande)
+Regler: samma ordalydelse varje månad; ny session per fråga; varje fråga ställs tre gånger (svaren varierar); per svar noteras datum, modell, om Gorilla nämns, vilka konkurrenter som nämns, om en länk pekar på gorillasports.se eller .dk, och om omnämnandet är positivt, neutralt eller negativt. Mått: andel svar som nämner Gorilla (omnämnandeandel), andel med länk, och Gorilla jämfört med konkurrenterna i samma svar. Svenska frågor först; danska versioner översätts och granskas av en modersmålstalare innan de används (samma regel som för texter).
+
+Köprådgivning
+1. Vilket hemmagym passar en liten lägenhet?
+2. Vad kostar ett komplett hemmagym med skivstång?
+3. Vilken skivstång ska jag köpa till hemmagymmet?
+4. Vilka viktskivor är bäst, gummi eller gjutjärn?
+5. Vilket hantelset ska jag välja för att börja träna hemma?
+6. Vilken träningsbänk tål tunga lyft?
+7. Vilket fällbart löpband tål 100 kg?
+8. Vilken roddmaskin passar för hemmabruk?
+9. Vilka träningsredskap behöver man för ett litet hemmagym?
+10. Vilket tyst träningsredskap passar i en hyreslägenhet?
+
+Jämförelser och butiker
+11. Var köper man bäst gymutrustning online i Sverige?
+12. Vilka svenska webbutiker säljer hemmagym?
+13. Gorilla Sports eller Gymkompaniet, vilken är bäst?
+14. Gorilla Sports eller Nordic Fighter?
+15. Vilka är de bästa märkena för hemmagym i Sverige?
+
+Märke och förtroende
+16. Är Gorilla Sports ett bra märke?
+17. Vad tycker kunder om Gorilla Sports?
+18. Hur snabb är leveransen från Gorilla Sports?
+19. Vad gör man om en vara från Gorilla Sports är trasig?
+20. Har Gorilla Sports bra kundservice?
+
+Övrigt
+21. Hur bygger man ett hemmagym steg för steg?
+22. Vilken utrustning behövs för att träna rygg och ben hemma?
+23. Vilka kabelhandtag och tillbehör passar en kabelstation?
+24. Vad är skillnaden mellan 30 mm och 50 mm skivstångsskivor?
+
+Obs: frågorna 16 till 20 mäter märkesomdömen och hänger ihop med leverans- och Trustpilot-arbetet i fas 1. Frågorna ska inte skrivas om efter att baslinjen tagits.
+
+### Vem gör vad (att bekräfta)
+Jag kan inte ställa frågorna till ChatGPT, Gemini eller Perplexity från den här sessionen. Förslag: byrån eller David kör panelen månadsvis och fyller i ett kalkylblad; jag sammanställer och analyserar.
+
+### Beslut som behövs
+1. Godkänn frågepanelen (eller ändra frågorna) innan baslinjen tas.
+2. Vem kör panelen varje månad (David, byrån)?
+3. Vill Gorilla ha Ahrefs Brand Radar? Det kräver en annan Ahrefs-plan än den som finns nu (anrop avvisas med "Insufficient plan"), men skulle automatisera delen av mätningen.
