@@ -1,6 +1,6 @@
 # BOS: förslag på produktkategori, Tunturi och Hammer, 2026-12-16
 
-Läsande förslag, inget skrivet i butiken. 395 okategoriserade produkter (Tunturi 322, Hammer 73 enligt märkesfältet i utdraget från 2026-12-16).
+Läsande förslag, inget skrivet i butiken. 395 okategoriserade produkter (Tunturi 318, Hammer 77).
 
 | Säkerhet | Antal |
 |---|---|
