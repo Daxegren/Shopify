@@ -14,12 +14,14 @@ def gtin_ok(s):
 
 def hamta(sku, nyckel):
     req = urllib.request.Request(f'{BASE}/products/{urllib.parse.quote(sku, safe="")}',
-                                 headers={'Authorization': f'Bearer {nyckel}', 'Accept': 'application/json'})
+                                 headers={'Authorization': f'Bearer {nyckel}', 'Accept': 'application/json',
+                                          'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             j = json.load(r)
     except urllib.error.HTTPError as e:
-        return '', f'HTTP {e.code}'
+        kropp = e.read().decode('utf-8', 'replace')[:120].replace('\n', ' ').replace(nyckel, '***')
+        return '', f'HTTP {e.code}: {kropp}'
     except Exception as e:
         return '', type(e).__name__
     p = j.get('data') or j
@@ -31,10 +33,14 @@ def main():
     rader = [r for r in csv.DictReader(open(sys.argv[1], encoding='utf-8')) if r['kalla'] == 'Velomarket' and r['sku']]
     ut = csv.writer(open(sys.argv[2], 'w', newline='', encoding='utf-8'))
     ut.writerow(['produkt_id', 'variant_id', 'sku', 'titel', 'velomarket_barcode', 'giltig_gtin', 'status'])
-    antal = 0
+    antal = tre = 0
     for r in rader:
         bc, fel = hamta(r['sku'], nyckel)
         status = fel or ('ok' if bc else 'saknar streckkod hos Velomarket')
+        if fel.startswith('HTTP 403'):
+            tre += 1
+            if tre >= 3: print('STOPP: 3 x HTTP 403 i rad:', fel); break
+        else: tre = 0
         ut.writerow([r['produkt_id'], r['variant_id'], r['sku'], r['titel'], bc, 'ja' if gtin_ok(bc) else ('nej' if bc else ''), status])
         antal += bool(bc); time.sleep(1.0)
     print(f'{len(rader)} uppslag, {antal} med streckkod')
