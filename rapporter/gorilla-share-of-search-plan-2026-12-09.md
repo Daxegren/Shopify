@@ -136,3 +136,16 @@ Jag kan inte ställa frågorna till ChatGPT, Gemini eller Perplexity från den h
 1. Godkänn frågepanelen (eller ändra frågorna) innan baslinjen tas.
 2. Vem kör panelen varje månad (David, byrån)?
 3. Vill Gorilla ha Ahrefs Brand Radar? Det kräver en annan Ahrefs-plan än den som finns nu (anrop avvisas med "Insufficient plan"), men skulle automatisera delen av mätningen.
+
+## 8. Tillägg 2026-12-17: extern artikel om AI-svar (ej verifierad källa)
+
+David delade 2026-12-17 en artikel av en sökspecialist om hur AI-svar byggs (patent från Google och OpenAI samt akademiska studier) som möjligt underlag för AI-synlighetsspåret i avsnitt 7. **Status: ej verifierad.** Artikelns patent- och studiehänvisningar och alla siffror har inte kontrollerats mot originalkällorna; "min läsning" i artikeln är författarens tolkning, inte fakta. Inga beslut ska bygga på enskilda procentsatser förrän källorna är lästa.
+
+Det artikeln säger och som stämmer med planen (som hypoteser att testa, inte som slutsatser):
+- **Frågan delas i delfrågor.** Att vara svaret på delfrågor (pris, garanti, leveranstid, jämförelser) kan väga mer än ett enskilt sökord. Stöder kategori- och produktsidornas innehåll i åtgärdsplanen.
+- **Bara toppen av sökresultaten verkar följa med in.** Klassisk rankning är förutsättningen för synlighet i AI-svar.
+- **Svaren varierar mellan körningar.** Panelen i avsnitt 7 bör därför köra varje fråga många gånger per tjänst och redovisa andel (sannolikhet), inte en enskild skärmdump.
+- **Tredje parts omnämnanden väger tungt, och språket spelar roll.** Omnämnanden på svenska av andra än Gorilla själva bör mätas som eget spår.
+- **Genvägar och omskrivning för AI fungerar inte; grunderna gör det** (titlar, metabeskrivningar, rubriker, strukturerad data, maskinläsbara pris, lager och villkor).
+
+Verktyg som artikeln nämner och som kan testas utan kostnad (att verifiera före användning): rapporten för generativ AI i Search Console och ChatGPT Business Hub. Inget är aktiverat eller ändrat.
