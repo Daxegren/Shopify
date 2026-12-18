@@ -149,3 +149,23 @@ Det artikeln säger och som stämmer med planen (som hypoteser att testa, inte s
 - **Genvägar och omskrivning för AI fungerar inte; grunderna gör det** (titlar, metabeskrivningar, rubriker, strukturerad data, maskinläsbara pris, lager och villkor).
 
 Verktyg som artikeln nämner och som kan testas utan kostnad (att verifiera före användning): rapporten för generativ AI i Search Console och ChatGPT Business Hub. Inget är aktiverat eller ändrat.
+
+## 9. Tillägg 2026-12-18: vad en AI-agent ser i våra butiker (llms.txt, agents.md, UCP, policysidor)
+
+Bakgrund: David delade 2026-12-17 ett LinkedIn-inlägg om att Shopify genererar en `/llms.txt` automatiskt. Kontrollen nedan är gjord läsande (publika adresser och Shopifys dokumentation); inget är ändrat i butiker eller teman.
+
+**Vad som står där (kontrollerat 2026-12-17):**
+- `/llms.txt` är en spegel av `/agents.md`, som Shopify genererar. Innehållet är en manual för AI-agenter: Shops AI-verktyg, protokollet för agenthandel (UCP) med uppslag på `/.well-known/ucp` och en MCP-adress, regler för köparens godkännande, sitemap och policylänkar. Inget om varumärke eller sortiment. Filen är i praktiken lika på BEST OF SPORTS, Workout Brands, gorillasports.se och gorillasports.dk.
+- **gorillasports.dk:** filens inledning och uppslagsadresser pekar på `www.gorillasports.se`; bara policylänkarna längst ned är danska. Enligt Shopifys dokumentation serveras filen på butikens primära domän utan marknadsprefix och saknar lokaliserad version, så detta är en följd av att .se är primär domän och inte ett fel vi gjort. Om en dansk agent leds till den svenska butiken (valuta, språk) är inte undersökt.
+- **Går att styra:** enligt Shopify (changelog 2026-05-28) kan innehållet ändras med temafilerna `templates/agents.md.liquid` (styr alla tre adresserna), `templates/llms.txt.liquid` eller `templates/llms-full.txt.liquid`. De får bara använda objekten `request` och `agents` (inte `shop`, `collections` eller `articles`), får inte vara JSON-mallar och får inte innehålla kontaktuppgifter. Shopify rekommenderar att behålla den hanterade standarden om man inte behöver något särskilt; en egen mall innebär eget underhåll.
+- **Ej verifierat:** att AI-tjänsterna faktiskt läser `llms.txt`. Posten kallar filen en standard; vi har inget stöd för det. Ingen tid läggs på filen i sig.
+
+**Det en agent faktiskt använder om oss och som vi kan påverka:**
+1. **Produktdata via UCP/katalogen** (titel, beskrivning, kategori, SKU, streckkod, bilder med alt-text, pris, lager). Det är det pågående arbetet på BEST OF SPORTS (kategori, streckkod, alt-text, SEO) och kan göras för Gorilla och Workout Brands.
+2. **Policysidorna** (frakt, retur, villkor, integritet) länkas direkt från filen. För BEST OF SPORTS: David ändrar själv fraktpolicyns mening ("mellan 199kr") och flyttar köpvillkoren till rätt fält. Samma kontroll bör göras för Gorilla (.se och .dk) och Workout Brands.
+3. **Mätning:** frågepanelen i avsnitt 7 visar om agenter faktiskt nämner oss; `llms.txt` är inget mätbart mål.
+
+**Beslut som behövs (inget är påbörjat):**
+- Gå igenom policysidorna för de tre butikerna och föreslå rättelser (läsande först). Rekommenderas.
+- Undersöka om .dk-läget är ett problem för danska kunder, i samråd med den som ansvarar för DK.
+- En egen `agents.md.liquid` är inte motiverad nu; Shopifys standard räcker tills vi vet att något saknas.
