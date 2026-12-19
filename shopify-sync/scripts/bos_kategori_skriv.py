@@ -12,12 +12,12 @@ SATT = 'mutation($p:ProductUpdateInput!){productUpdate(product:$p){product{id ca
 
 def sparrade(rot):
     d = json.load(open(os.path.join(rot, 'shopify-sync/config/sparrlista.json')))
-    ids = set()
+    ids, undantag = set(), set()
     for s in d['sparrar']:
         if not s.get('aktiv'): continue
         for r in csv.DictReader(open(os.path.join(rot, s['idfil']), encoding='utf-8-sig')):
-            ids.add(sifferid(r[s['idkolumn']]))
-    return ids
+            (undantag if s.get('typ') == 'undantag' else ids).add(sifferid(r[s['idkolumn']]))
+    return ids - undantag  # undantag frisläpper id ur andra spärrar (samma regel som skrivfil_kontroll.py)
 
 def main():
     ap = argparse.ArgumentParser()

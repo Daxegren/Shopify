@@ -465,3 +465,7 @@ Regel: variantnamn och variantstädning får inte planeras utan att först åtg�
 ## 2026-11-23: Färgkoden "BL" hos Gymstick är svart, inte blå
 Vad hände: I analysen av Gymsticks variantnamn föreslog jag att BL översätts till "Blå" utan att kontrollera. Vid bygget av PR i `ftp-product-sync` visade produkter med både BL och BLU (Air Track) och en shaker med handle `...svart` att BL är svart och BLU blå. Rättat före skrivning; inget skrevs i butiken med fel tolkning.
 Regel: verifiera varje kodtolkning mot minst en produkt som har både koden och en färg i titeln eller handle innan den används i en översättningstabell.
+
+## 2026-12-19: Skrivskript tolkade spärrlistans undantag som spärrar
+Vad hände: `bos_kategori_skriv.py` (BOS, batch 1 och 2 den 2026-12-16) behandlade alla aktiva poster i `sparrlista.json` som spärrar. Poster med `typ: undantag` frisläpper id ur andra spärrar (så gör `skrivfil_kontroll.py`). Följd: 62 cyklar och 53 Tunturi/Hammer-produkter hoppades över som "spärrade" fast bara 3 + 3 är det. Felet gick åt säkert håll: inget spärrat skrevs (0 av 86 respektive 235 skrivna är spärrade). Upptäckt 2026-12-19 vid genomgång av varför cyklarna stod på spärrlistan; skriptet är rättat.
+Regel: skrivskript ska använda samma spärrlogik som `skrivfil_kontroll.py` (helst anropa den), inte en egen tolkning av `sparrlista.json`. Redovisa hoppade produkter med orsak, och kontrollera orsaken mot källan innan siffran meddelas.
