@@ -26,3 +26,6 @@ Kända problem i källtexterna: en del beskrivningar är fel eller dåliga, till
 1. Alt-text: skriv alla 2 014 (reversibelt, före-fil och återläsning). Därefter går det att förbättra mönstret.
 2. SEO: skriv de 410 "hela meningar" i omgångar om 100 efter stickprov, med titel och beskrivning tillsammans. De övriga 188 skriver jag för hand i en egen omgång och visar först.
 3. Texter-klara-produkter och spärrlistade produkter hoppas över enligt befintliga regler (1 av de 598 har taggen).
+
+## Stickprov 2026-12-20 på de 410 "hela meningar"
+Stickprov om 28 visade att kvaliteten är ojämn: en del är på engelska eller estniska (Giant XTC SLR), en del är specifikationsrader ("Pris per: 1 hjul Hjuldiameter …"), några är fel eller konstiga ("Pedal har skrivit utförligt om LOOKs historia"), och 59 produkter delar 27 identiska texter (färgvarianter av samma modell). Efter filter (svenska, inga specrader, ingen text som delas av flera produkter, avslutande punkt, mellanslag före skiljetecken rensade) återstår 302. Av dem har 100 valts slumpmässigt till omgång 1 (`seo_batch1_forslag.csv`); alla 302 finns i `seo_filtrerad_alla.csv`. De 108 bortfiltrerade och de 188 övriga (avkortade, lös koppling, saknar källa) behöver skrivas för hand.
