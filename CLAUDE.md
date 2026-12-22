@@ -33,3 +33,12 @@ Läs `shopify-sync/docs/LARDOMAR.md` innan du rekommenderar en ändring i en but
 ## Textutrullning (produkttexter i butiker)
 
 Före varje batch: läs `shopify-sync/regler/regler-v1.md`, `shopify-sync/docs/BESLUTSLOGG.md` och butikens profil i `shopify-sync/config/`. Kör `shopify-sync/scripts/skrivfil_kontroll.py` på varje skrivfil före skrivning (spärrlistan i `shopify-sync/config/sparrlista.json` stoppar spärrade produkter). Läget i utrullningen finns i `shopify-sync/status/`; uppdatera med `shopify-sync/scripts/status_uppdatera.py`. Rutinen: `shopify-sync/docs/textutrullning-rutin.md`.
+
+## Behörighetsnivåer för ändringar i butiker (bekräftad av David 2026-12-22)
+
+Modellen skickades först av sessionen Översikt (2026-12-19) och bekräftades av David direkt till denna session 2026-12-22. Ändring eller upphävande kräver Davids besked direkt, inte via annan session.
+
+- **Nivå 1 – körs utan nytt ja från David:** reversibel produktdata (t.ex. produktkategori, alt-text, SEO-titel och SEO-beskrivning, streckkod från verifierad källa). Kräver alla delar: före-fil, rollback-kommando, prov på 3–5 produkter, återläsning av varje produkt och oberoende återläsning efteråt, loggrad i `shopify-sync/docs/ANDRINGSLOGG.md`, spärrlistan respekterad. Stopp vid första avvikelse.
+- **Nivå 2 – teman:** bara via testad kopia (aldrig direkt i publicerat tema). `gorillasports.se` kräver Davids snabba ja till och med 2027-01-16 och i 4 veckor efter varje Shopify Edition.
+- **Nivå 3 – kräver alltid Davids ja:** priser, kassa, appar, domäner, radering, Google Ads, publicering, deploy och produktstatus.
+- Allt som inte tydligt är nivå 1 behandlas som nivå 3. Nycklar skrivs av David själv i Cloud Shell, aldrig i chatten.
